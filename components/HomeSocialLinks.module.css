@@ -96,10 +96,19 @@
     --social-icon-size: 28px;
     --social-icon-gap: 12px;
 
+    top: max(24px, calc(env(safe-area-inset-top) + 16px));
     right: auto;
+    bottom: auto;
     left: 50%;
-    bottom: var(--home-chrome-bottom);
     height: var(--home-control-size);
+    transform: translateX(-50%);
+  }
+
+  .copyStatus {
+    top: calc(100% + 4px);
+    right: auto;
+    bottom: auto;
+    left: 50%;
     transform: translateX(-50%);
   }
 

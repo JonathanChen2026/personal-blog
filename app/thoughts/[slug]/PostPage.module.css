@@ -7,6 +7,13 @@
   color: var(--home-link-hover);
 }
 
+.postImage {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4rem auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .backLink {
     transition: none;

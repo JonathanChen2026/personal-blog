@@ -3,6 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
@@ -182,7 +183,29 @@ export default async function PostPage({
       </h1>
 
       {/* Post body — headings inside here use the components above */}
-      <MDXRemote source={content} components={components} />
+      <MDXRemote
+        source={content}
+        components={{
+          ...components,
+          PostImage: ({ filename, alt, width, height, displayWidth }: {
+            filename: string;
+            alt: string;
+            width: string;
+            height: string;
+            displayWidth?: string;
+          }) => (
+            <Image
+              className={styles.postImage}
+              src={`/posts/${slug}/${encodeURIComponent(filename)}`}
+              alt={alt}
+              width={Number(width)}
+              height={Number(height)}
+              style={displayWidth ? { width: Number(displayWidth) } : undefined}
+              sizes={`min(${displayWidth ? `${displayWidth}px` : config.layout.maxWidth}, calc(min(100vw, ${config.layout.maxWidth}) - 2 * ${config.layout.paddingHorizontal}))`}
+            />
+          ),
+        }}
+      />
 
     </PageFrame>
   );

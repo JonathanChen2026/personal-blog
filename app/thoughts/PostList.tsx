@@ -14,10 +14,14 @@ const tagColors: Record<string, { background: string; color: string }> = {
   notes:     { background: 'var(--tag-notes)',     color: '#dc7e44' },
 };
 
-const filters = ['ALL', 'ESSAYS', 'NOTES', 'QUOTES'];
+const filters = ['ALL', 'ESSAYS', 'NOTES', 'QUOTES'] as const;
+export type PostFilter = (typeof filters)[number];
 
-export default function PostList({ posts }: { posts: ThoughtPost[] }) {
-  const [activeFilter, setActiveFilter] = useState('ALL');
+export default function PostList({ posts, activeFilter, onFilterChange }: {
+  posts: ThoughtPost[];
+  activeFilter: PostFilter;
+  onFilterChange: (filter: PostFilter) => void;
+}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
@@ -57,7 +61,7 @@ export default function PostList({ posts }: { posts: ThoughtPost[] }) {
           <button
             key={filter}
             aria-pressed={activeFilter === filter}
-            onClick={() => setActiveFilter(filter)}
+            onClick={() => onFilterChange(filter)}
             style={{
               fontSize: thoughts.filterFontSize, letterSpacing: thoughts.filterLetterSpacing,
               textTransform: 'uppercase', background: 'none', border: 'none',
