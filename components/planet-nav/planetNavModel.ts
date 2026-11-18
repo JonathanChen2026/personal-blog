@@ -36,7 +36,7 @@ export const PLANET_DOORS = [
     labelOffsetX: 12,
     icon: journal,
   },
-  { key: 'photos', href: '/photos', label: 'Photos', angle: 196, surfaceRadius: 0.418, scale: 0.92, drop: 0, icon: camera },
+  { key: 'photos', href: '/photos', label: 'CINEMATOGRAPHY', angle: 196, surfaceRadius: 0.418, scale: 0.92, drop: 0, icon: camera },
   { key: 'projects', href: '/projects', label: 'Projects', angle: 251, surfaceRadius: 0.419, scale: 1.08, drop: 0, icon: toolbox },
 ] as const satisfies readonly PlanetDoor[];
 
