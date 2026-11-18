@@ -2,7 +2,7 @@
 title: "brief reflections on my first hackathon (we won)!"
 date: "2026-04-04"
 displayDate: "Apr 2026"
-category: "essay"
+category: "notes"
 ---
 
 From my Linkedin post:

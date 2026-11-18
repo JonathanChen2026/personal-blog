@@ -24,6 +24,7 @@ export function getPosts(): ThoughtPost[] {
       const plainText = content
         .replace(/#{1,6}\s/g, '')
         .replace(/[*_`]/g, '')
+        .replace(/^\\---$/gm, '---')
         .replace(/\n+/g, ' ')
         .trim();
 
