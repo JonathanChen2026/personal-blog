@@ -5,6 +5,7 @@ import {
   ArrowUpRightIcon,
   EnvelopeIcon,
   GithubLogoIcon,
+  InstagramLogoIcon,
   LinkedinLogoIcon,
 } from '@phosphor-icons/react/ssr';
 import styles from './HomeSocialLinks.module.css';
@@ -21,6 +22,11 @@ const SOCIAL_LINKS = [
     href: 'https://github.com/JonathanChen2026',
     label: 'GitHub',
     Icon: GithubLogoIcon,
+  },
+  {
+    href: 'https://www.instagram.com/johnnyc.photography/',
+    label: 'Instagram',
+    Icon: InstagramLogoIcon,
   },
 ] as const;
 
