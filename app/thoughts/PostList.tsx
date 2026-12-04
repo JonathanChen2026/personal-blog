@@ -110,14 +110,14 @@ export default function PostList({ posts, activeFilter, onFilterChange }: {
                   alignItems: 'flex-start', marginBottom: '8px',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                    <span style={{
+                    {post.title && <span style={{
                       fontWeight: thoughts.postTitleFontWeight,
                       fontSize: thoughts.postTitleFontSize,
                       color: isHovered ? hoverColor : 'inherit',
                       transition: 'color 160ms ease',
                     }}>
                       {post.title}
-                    </span>
+                    </span>}
                     <span style={{
                       fontSize: thoughts.tagFontSize, padding: '2px 8px', borderRadius: '3px',
                       textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '500',

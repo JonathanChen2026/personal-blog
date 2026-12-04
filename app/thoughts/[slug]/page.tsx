@@ -172,7 +172,7 @@ export default async function PostPage({
       </div>
 
       {/* Post title — controlled by post.titleFontSize etc in site.config.ts */}
-      <h1 style={{
+      {typeof data.title === 'string' && data.title.trim() && <h1 style={{
         fontSize: post.titleFontSize,
         fontWeight: post.titleFontWeight,
         lineHeight: post.titleLineHeight,
@@ -180,7 +180,7 @@ export default async function PostPage({
         color: 'var(--text)',
       }}>
         {data.title}
-      </h1>
+      </h1>}
 
       {/* Post body — headings inside here use the components above */}
       <MDXRemote

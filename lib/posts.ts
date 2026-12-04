@@ -33,7 +33,7 @@ export function getPosts(): ThoughtPost[] {
 
       return {
         slug: filename.replace('.md', ''),
-        title: data.title || 'Untitled',
+        title: typeof data.title === 'string' ? data.title.trim() : '',
         date: data.displayDate || data.date || '',
         rawDate: data.date || '',
         category: data.category || 'notes',
